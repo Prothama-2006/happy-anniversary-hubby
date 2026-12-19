@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It's Our 3rd Anniversary ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&family=Playfair+Display:wght@600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Hearts Canvas -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Page Transition Overlay -->
+  <div id="transition-curtain" aria-hidden="true">
+    <span class="curtain-heart">❤</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 1: COUNTDOWN                                        -->
+  <!-- ========================================================= -->
+  <section id="screen-countdown" class="screen screen-striped active" data-screen="countdown">
+    <div class="bow-layer" aria-hidden="true">
+      <img src="assets/bow-deco.png" class="floating-bow bow-1" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-2" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-3" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-4" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-5" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-6" alt="" />
+    </div>
+
+    <div class="countdown-wrapper">
+      <h1 class="countdown-title anim-fade-down">It,s our Anniversary</h1>
+      <p class="countdown-subtitle anim-fade-down delay-1">Countdown</p>
+
+      <div class="timer-row anim-scale-in delay-2" role="timer" aria-live="polite">
+        <div class="timer-unit">
+          <span class="timer-value" id="cd-days">0</span>
+          <span class="timer-label">DAYS</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-value" id="cd-hours">00</span>
+          <span class="timer-label">HOURS</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-value" id="cd-minutes">00</span>
+          <span class="timer-label">MINUTES</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-value timer-seconds" id="cd-seconds">00</span>
+          <span class="timer-label">SECONDS</span>
+        </div>
+      </div>
+
+      <p class="countdown-quote anim-fade-up delay-3">
+        “A little surprise, just for you! 💌 Click here and see what’s<br class="desktop-br" />
+        waiting for you. 🎀❤️”
+      </p>
+
+      <button type="button" class="heart-btn heart-btn-lg anim-pop delay-4" data-goto="passcode" aria-label="Here you go, my love!">
+        <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+          <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#a82433" />
+        </svg>
+        <span class="heart-btn-text">Here you go,<br />my love!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 2: PASSCODE LOCK                                    -->
+  <!-- ========================================================= -->
+  <section id="screen-passcode" class="screen screen-striped" data-screen="passcode">
+    <div class="bow-layer" aria-hidden="true">
+      <img src="assets/bow-deco.png" class="floating-bow bow-1" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-2" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-4" alt="" />
+      <img src="assets/bow-deco.png" class="floating-bow bow-6" alt="" />
+    </div>
+
+    <div class="passcode-layout">
+      <!-- Left: Polaroid with bow & cute couple -->
+      <div class="passcode-left anim-tilt-in">
+        <div class="polaroid-tilt-wrap">
+          <img src="assets/passcode-polaroid.png" alt="Cute couple polaroid — Hint: The year our love story began." class="passcode-polaroid-img" />
+        </div>
+      </div>
+
+      <!-- Center: Speech bubble -->
+      <div class="passcode-center anim-pop delay-1">
+        <div class="speech-bubble">
+          <div class="speech-title">Hey Love !</div>
+          <div class="speech-sub">Happy Anniversary Jaan</div>
+        </div>
+      </div>
+
+      <!-- Right: Passcode keypad -->
+      <div class="passcode-right anim-fade-up delay-2">
+        <label class="passcode-label" id="passcode-label">Enter a passcode</label>
+        <div class="passcode-display" id="passcode-display" aria-live="polite">* * * *</div>
+
+        <div class="keypad-grid" role="group" aria-label="Passcode keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-heart" data-key="heart" aria-label="Send love">♥</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-back" data-key="back" aria-label="Backspace">←</button>
+        </div>
+
+        <button type="button" class="enter-btn" id="passcode-enter">Enter</button>
+        <p class="passcode-feedback" id="passcode-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 3: SURPRISE HUB                                     -->
+  <!-- ========================================================= -->
+  <section id="screen-hub" class="screen screen-blush" data-screen="hub">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds" />
+
+    <div class="hub-container">
+      <div class="hub-header anim-fade-down">
+        <div class="hub-speech-pill">
+          In our 3rd yr<br />anniversary here is<br />something for you
+        </div>
+      </div>
+
+      <div class="hub-stage">
+        <!-- Left: Vintage Envelope -->
+        <button type="button" class="hub-item hub-envelope anim-float-slow" data-goto="letter" aria-label="Open love letter">
+          <img src="assets/envelope.png" alt="Vintage envelope with red heart wax seal" />
+          <span class="hub-item-badge" id="badge-letter">💌 Letter</span>
+        </button>
+
+        <!-- Center Heart Prompt -->
+        <div class="hub-center-heart anim-pulse-soft">
+          <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+            <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#d8637d" />
+          </svg>
+          <span class="hub-heart-text">click any<br />one</span>
+        </div>
+
+        <!-- Right: Sunflower Bouquet -->
+        <button type="button" class="hub-item hub-bouquet anim-float-slow delay-1" data-goto="happy" aria-label="Open sunflower surprise">
+          <img src="assets/bouquet.png" alt="Sunflower bouquet wrapped in kraft paper" />
+          <span class="hub-item-badge" id="badge-happy">🌻 Hugs</span>
+        </button>
+
+        <!-- Bottom Center: Pink Instant Camera -->
+        <button type="button" class="hub-item hub-camera anim-float-slow delay-2" data-goto="memories" aria-label="Open photo memories">
+          <img src="assets/camera.png" alt="Pastel pink instant camera" />
+          <span class="hub-item-badge" id="badge-memories">📸 Memories</span>
+        </button>
+      </div>
+
+      <button type="button" class="pill-cta anim-fade-up delay-3" data-goto="outro">
+        Now click here
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 4: LOVE LETTER                                      -->
+  <!-- ========================================================= -->
+  <section id="screen-letter" class="screen screen-cream" data-screen="letter">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds" />
+
+    <div class="letter-layout">
+      <div class="letter-scroll-card anim-unfold">
+        <img src="assets/letter-parchment.jpg" alt="Happy Anniversary Hubby — A letter for my honey" class="letter-parchment-img" />
+      </div>
+
+      <div class="letter-side">
+        <img src="assets/letter-couple.png" alt="Lotus buds and couple illustration" class="letter-couple-img anim-fade-up delay-2" />
+        <button type="button" class="heart-btn heart-btn-sm letter-next-btn anim-pop delay-3" data-goto="hub" aria-label="Next">
+          <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+            <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#be4a5c" />
+          </svg>
+          <span class="heart-btn-text">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 5: MEMORIES FILM STRIP                              -->
+  <!-- ========================================================= -->
+  <section id="screen-memories" class="screen screen-cream" data-screen="memories">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds deco-fixed" />
+
+    <div class="memories-layout">
+      <!-- Sticky Left Info Column -->
+      <aside class="memories-sidebar">
+        <button type="button" class="scroll-down-pill" id="btn-scroll-strip">
+          Scroll down <span class="bounce-arrow">↓</span>
+        </button>
+        <p class="memories-dates">20/12/2023 <span class="date-heart">♡</span> 20/12/2026</p>
+        <p class="memories-hint">Tap any photo to zoom ✨</p>
+      </aside>
+
+      <!-- Center/Right Polaroid Strip -->
+      <div class="memories-strip-wrap">
+        <div class="polaroid-strip" id="polaroid-strip">
+          <!-- Populated cleanly via JS with all 13 exact photos -->
+        </div>
+
+        <div class="memories-next-wrap">
+          <button type="button" class="heart-btn heart-btn-sm" data-goto="hub" aria-label="Next">
+            <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+              <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#be4a5c" />
+            </svg>
+            <span class="heart-btn-text">Next</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical Right Caption -->
+      <div class="memories-vertical-text" aria-hidden="true">
+        Three Years, Countless Memories, One Beautiful Story. 🤍
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 6: HAPPY ANNIVERSARY                                -->
+  <!-- ========================================================= -->
+  <section id="screen-happy" class="screen screen-cream" data-screen="happy">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds" />
+
+    <div class="celebration-container">
+      <div class="arc-title-wrap anim-fade-down">
+        <svg viewBox="0 0 600 150" class="arc-svg" aria-label="HAPPY ANNIVERSARY">
+          <defs>
+            <path id="arcHappy" d="M 45,130 Q 300,10 555,130" />
+          </defs>
+          <text class="arc-text">
+            <textPath href="#arcHappy" startOffset="50%" text-anchor="middle">HAPPY ANNIVERSARY</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="celebration-chibi anim-scale-in delay-1">
+        <img src="assets/happy-chibi.png" alt="Cute chibi couple hugging" />
+      </div>
+
+      <h2 class="celebration-sub anim-fade-up delay-2">I LOVE YOU SO MUCH</h2>
+
+      <button type="button" class="heart-btn heart-btn-sm celebration-next anim-pop delay-3" data-goto="hugs" aria-label="Next">
+        <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+          <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#be4a5c" />
+        </svg>
+        <span class="heart-btn-text">Next</span>
+      </button>
+    </div>
+
+    <img src="assets/happy-dancing.png" alt="Dancing anime couple" class="corner-couple couple-dancing anim-fade-up delay-2" />
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 7: VIRTUAL HUGSSS                                   -->
+  <!-- ========================================================= -->
+  <section id="screen-hugs" class="screen screen-cream" data-screen="hugs">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds" />
+
+    <div class="celebration-container">
+      <div class="arc-title-wrap anim-fade-down">
+        <svg viewBox="0 0 600 150" class="arc-svg" aria-label="VIRTUAL HUGSSS">
+          <defs>
+            <path id="arcHugs" d="M 60,130 Q 300,10 540,130" />
+          </defs>
+          <text class="arc-text">
+            <textPath href="#arcHugs" startOffset="50%" text-anchor="middle">VIRTUAL HUGSSS</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="celebration-chibi anim-scale-in delay-1">
+        <img src="assets/hugs-chibi.png" alt="Cute chibi couple hugging tightly" />
+      </div>
+
+      <h2 class="celebration-sub anim-fade-up delay-2">I MISS YOU</h2>
+
+      <button type="button" class="heart-btn heart-btn-sm celebration-next anim-pop delay-3" data-goto="hub" aria-label="Next">
+        <svg viewBox="0 0 180 160" class="heart-svg" aria-hidden="true">
+          <path d="M90 148 C90 148 16 102 16 50 C16 22 38 6 62 6 C76 6 86 14 90 25 C94 14 104 6 118 6 C142 6 164 22 164 50 C164 102 90 148 90 148 Z" fill="#be4a5c" />
+        </svg>
+        <span class="heart-btn-text">Next</span>
+      </button>
+    </div>
+
+    <img src="assets/hugs-couple.png" alt="Cozy hugging anime couple" class="corner-couple couple-hugging anim-fade-up delay-2" />
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 8: FINAL OUTRO                                      -->
+  <!-- ========================================================= -->
+  <section id="screen-outro" class="screen screen-cream" data-screen="outro">
+    <img src="assets/lovebirds.png" alt="Lovebirds under a pink umbrella" class="deco-lovebirds" />
+
+    <div class="outro-top-right anim-fade-down">
+      <div class="outro-note-pill">
+        Jodi agei eikhane cole asho thle<br />abr back jao
+      </div>
+      <button type="button" class="outro-back-pill" data-goto="hub">
+        click here to go back
+      </button>
+    </div>
+
+    <div class="outro-container">
+      <div class="outro-message anim-fade-up">
+        <p>Eitukui ja perechi korechi</p>
+        <p>tumi jano j “I'm not a</p>
+        <p>professional yet, just</p>
+        <p>learning and improving.”</p>
+        <p>so ja banalam arki i hope</p>
+        <p>valo lagbe..so</p>
+        <p>tataaaaa...LOVE !</p>
+      </div>
+
+      <div class="outro-love anim-pop delay-2">
+        <p>I LOVE YOU</p>
+        <p class="ettogula">Ettogulaaaaaaaaaaaaa</p>
+        <p>Jaanpakhi</p>
+      </div>
+
+      <div class="outro-art anim-scale-in delay-3">
+        <img src="assets/outro-kissing.png" alt="Watercolor couple kissing with floating hearts" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Memory Photos -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <div class="lightbox-card">
+      <img id="lightbox-img" src="" alt="Anniversary memory" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <p id="lightbox-count" class="lightbox-count"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
